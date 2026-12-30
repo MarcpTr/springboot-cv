@@ -311,26 +311,29 @@
                         profesional, puedes utilizar este canal</p>
                 </div>
 
-                <form th:action="@{/contact}" th:object="${ContactRequest}" method="post">
+                <form id="contact-form" th:action="@{/contact}" th:object="${ContactRequest}" method="post" th:attr="data-contact-url=@{/contact}" novalidate>
                     <div class="space-y-2">
-                        <label class="text-sm font-semibold text-slate-300 ml-1">Nombre</label>
-                        <input type="text" name="name" placeholder="Tu nombre" required
+                        <label for="contact-name" class="text-sm font-semibold text-slate-300 ml-1">Nombre</label>
+                        <input id="contact-name" type="text" th:field="*{name}" maxlength="50" autocomplete="name" placeholder="Tu nombre" required aria-describedby="name-error"
                             class="w-full bg-slate-900/50 border border-slate-700 p-4 rounded-xl focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-500 transition-all">
+                        <p id="name-error" class="field-error text-sm text-rose-400" aria-live="polite"></p>
                     </div>
                     <div class="space-y-2">
-                        <label class="text-sm font-semibold text-slate-300 ml-1">Email</label>
-                        <input type="email" name="email" placeholder="hola@ejemplo.com" required
+                        <label for="contact-email" class="text-sm font-semibold text-slate-300 ml-1">Email</label>
+                        <input id="contact-email" type="email" th:field="*{email}" maxlength="254" autocomplete="email" placeholder="hola@ejemplo.com" required aria-describedby="email-error"
                             class="w-full bg-slate-900/50 border border-slate-700 p-4 rounded-xl focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-500 transition-all">
+                        <p id="email-error" class="field-error text-sm text-rose-400" aria-live="polite"></p>
                     </div>
                     <div class="space-y-2 md:col-span-2">
-                        <label class="text-sm font-semibold text-slate-300 ml-1">Mensaje</label>
-                        <textarea name="message" rows="4" placeholder="¿En qué puedo ayudarte?" required
+                        <label for="contact-message" class="text-sm font-semibold text-slate-300 ml-1">Mensaje</label>
+                        <textarea id="contact-message" th:field="*{message}" rows="4" minlength="10" maxlength="2000" placeholder="¿En qué puedo ayudarte?" required aria-describedby="message-error"
                             class="w-full bg-slate-900/50 border border-slate-700 p-4 rounded-xl focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-500 transition-all"></textarea>
+                        <p id="message-error" class="field-error text-sm text-rose-400" aria-live="polite"></p>
                     </div>
 
-                    <button id="btn"
-                        class="md:col-span-2 bg-pink-600 py-4 rounded-xl text-white font-bold hover:bg-pink-700 transition-all flex justify-center items-center gap-2 group">
-                        <span>Enviar mensaje</span>
+                    <button id="btn" type="submit"
+                        class="md:col-span-2 bg-pink-600 py-4 rounded-xl text-white font-bold hover:bg-pink-700 disabled:opacity-60 disabled:cursor-not-allowed transition-all flex justify-center items-center gap-2 group">
+                        <span class="button-label">Enviar mensaje</span>
                         <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none"
                             stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -338,7 +341,7 @@
                         </svg>
                     </button>
                 </form>
-                <p id="respuesta" class="text-center mt-6 font-medium"></p>
+                <p id="respuesta" class="text-center mt-6 font-medium" role="status" aria-live="polite" tabindex="-1"></p>
             </div>
         </section>
     </main>

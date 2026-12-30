@@ -1,5 +1,6 @@
 package com.marcptr.cv.dto.request;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -25,6 +26,6 @@ public class ContactController {
     public ResponseEntity<ApiResponse<ContactResponse>> message(
             @Valid @ModelAttribute("ContactRequest") ContactRequest message) {
 
-        return ResponseEntity.ok(ApiResponse.ok(contactService.createMessage(message)));
+        return ResponseEntity.status(HttpStatus.OK).body(ApiResponse.ok(contactService.createMessage(message)));
     }
 }

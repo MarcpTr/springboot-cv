@@ -10,10 +10,10 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
-
     @Value("${security.remember-me.key}")
     private String key;
     @Value("${security.token-validity}")
@@ -22,31 +22,35 @@ public class SecurityConfig {
     private boolean alwaysRemember;
 
     @Bean
-      public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-                http
-                                .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/")
-                        .permitAll()
-                    .anyRequest().permitAll())
-                .formLogin(form -> form
-                        .loginPage("/login")
-                        .defaultSuccessUrl("/", true)
-                        .failureUrl("/login?error")
-                        .permitAll())
-                .logout(logout -> logout
-                        .logoutUrl("/logout")
-                        .logoutSuccessUrl("/?logout")
-                        .invalidateHttpSession(true)
-                        .deleteCookies("JSESSIONID"))
-                .rememberMe(remember -> remember
-                        .key(key)
-                        .tokenValiditySeconds(tokenValidity).alwaysRemember(alwaysRemember));
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        http
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/", "/contact", "/login", "/css/**", "/js/**", "/images/**", "/pdf/**", "/pdfs/**", "/icons/**").permitAll()
+                .requestMatchers("/admin/**").hasRole("ADMIN")
+                .anyRequest().permitAll()
+            )
+            .formLogin(form -> form
+                .loginPage("/login")
+                .defaultSuccessUrl("/admin/messages", true)
+                .failureUrl("/login?error")
+                .permitAll()
+            )
+            .logout(logout -> logout
+                .logoutUrl("/logout")
+                .logoutSuccessUrl("/login?logout")
+                .invalidateHttpSession(true)
+                .deleteCookies("JSESSIONID")
+            )
+            .rememberMe(remember -> remember
+                .key(key)
+                .tokenValiditySeconds(tokenValidity)
+                .alwaysRemember(alwaysRemember)
+            );
         return http.build();
     }
 
     @Bean
-    public AuthenticationManager authenticationManager(
-            AuthenticationConfiguration config) throws Exception {
+    public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
         return config.getAuthenticationManager();
     }
 
