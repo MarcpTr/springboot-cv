@@ -29,5 +29,6 @@ public enum ErrorCode {
     TMDB_CONNECTION,
     TMDB_UNKNOWN,
     INVALID_PERIOD,
-    INVALID_PAGE
+    INVALID_PAGE,
+    TOO_MANY_REQUESTS
 }
