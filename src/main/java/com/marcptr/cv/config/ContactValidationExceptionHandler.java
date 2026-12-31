@@ -1,4 +1,4 @@
-package com.marcptr.cv.dto.request;
+package com.marcptr.cv.config;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
