@@ -9,7 +9,6 @@
     monospace;
     --color-red-300: oklch(80.8% 0.114 19.571);
     --color-red-500: oklch(63.7% 0.237 25.331);
-    --color-red-600: oklch(57.7% 0.245 27.325);
     --color-emerald-300: oklch(84.5% 0.143 164.978);
     --color-emerald-500: oklch(69.6% 0.17 162.48);
     --color-pink-200: oklch(89.9% 0.061 343.231);
@@ -19,7 +18,6 @@
     --color-pink-600: oklch(59.2% 0.249 0.584);
     --color-pink-700: oklch(52.5% 0.223 3.958);
     --color-rose-400: oklch(71.2% 0.194 13.428);
-    --color-slate-100: oklch(96.8% 0.007 247.896);
     --color-slate-200: oklch(92.9% 0.013 255.508);
     --color-slate-300: oklch(86.9% 0.022 252.894);
     --color-slate-400: oklch(70.4% 0.04 256.788);
@@ -257,6 +255,9 @@
   }
   .mt-3 {
     margin-top: calc(var(--spacing) * 3);
+  }
+  .mt-4 {
+    margin-top: calc(var(--spacing) * 4);
   }
   .mt-5 {
     margin-top: calc(var(--spacing) * 5);
@@ -504,6 +505,12 @@
       border-color: color-mix(in oklab, var(--color-pink-500) 20%, transparent);
     }
   }
+  .border-pink-500\/40 {
+    border-color: color-mix(in srgb, oklch(65.6% 0.241 354.308) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-pink-500) 40%, transparent);
+    }
+  }
   .border-red-500 {
     border-color: var(--color-red-500);
   }
@@ -524,9 +531,6 @@
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-slate-800) 50%, transparent);
     }
-  }
-  .border-slate-900 {
-    border-color: var(--color-slate-900);
   }
   .bg-emerald-500 {
     background-color: var(--color-emerald-500);
@@ -560,9 +564,6 @@
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-red-500) 10%, transparent);
     }
-  }
-  .bg-red-600 {
-    background-color: var(--color-red-600);
   }
   .bg-slate-800 {
     background-color: var(--color-slate-800);
@@ -665,6 +666,9 @@
   .py-2 {
     padding-block: calc(var(--spacing) * 2);
   }
+  .py-2\.5 {
+    padding-block: calc(var(--spacing) * 2.5);
+  }
   .py-3 {
     padding-block: calc(var(--spacing) * 3);
   }
@@ -676,9 +680,6 @@
   }
   .py-10 {
     padding-block: calc(var(--spacing) * 10);
-  }
-  .py-12 {
-    padding-block: calc(var(--spacing) * 12);
   }
   .py-20 {
     padding-block: calc(var(--spacing) * 20);
@@ -751,6 +752,10 @@
     --tw-tracking: .2em;
     letter-spacing: .2em;
   }
+  .tracking-\[\.18em\] {
+    --tw-tracking: .18em;
+    letter-spacing: .18em;
+  }
   .tracking-tight {
     --tw-tracking: var(--tracking-tight);
     letter-spacing: var(--tracking-tight);
@@ -773,6 +778,9 @@
   }
   .text-gray-500 {
     color: var(--color-gray-500);
+  }
+  .text-pink-300 {
+    color: var(--color-pink-300);
   }
   .text-pink-400 {
     color: var(--color-pink-400);
@@ -915,6 +923,9 @@
       --tw-translate-y: calc(var(--spacing) * -1);
       translate: var(--tw-translate-x) var(--tw-translate-y);
     }
+    .hover\:border-pink-400:hover {
+      border-color: var(--color-pink-400);
+    }
     .hover\:border-pink-500:hover {
       border-color: var(--color-pink-500);
     }
@@ -939,6 +950,14 @@
     }
     .hover\:bg-pink-500:hover {
       background-color: var(--color-pink-500);
+    }
+    .hover\:bg-pink-500\/20:hover {
+      background-color: color-mix(in srgb, oklch(65.6% 0.241 354.308) 20%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-pink-500\/20:hover {
+        background-color: color-mix(in oklab, var(--color-pink-500) 20%, transparent);
+      }
     }
     .hover\:bg-pink-700:hover {
       background-color: var(--color-pink-700);
@@ -970,18 +989,26 @@
     --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
+  .focus\:ring-2:focus {
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .focus\:ring-pink-400:focus {
+    --tw-ring-color: var(--color-pink-400);
+  }
   .focus\:ring-pink-500:focus {
     --tw-ring-color: var(--color-pink-500);
+  }
+  .focus\:ring-offset-2:focus {
+    --tw-ring-offset-width: 2px;
+    --tw-ring-offset-shadow: var(--tw-ring-inset, ) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  }
+  .focus\:ring-offset-slate-900:focus {
+    --tw-ring-offset-color: var(--color-slate-900);
   }
   .focus\:outline-none:focus {
     --tw-outline-style: none;
     outline-style: none;
-  }
-  .disabled\:cursor-not-allowed:disabled {
-    cursor: not-allowed;
-  }
-  .disabled\:opacity-60:disabled {
-    opacity: 60%;
   }
   @media (width >= 40rem) {
     .sm\:inline {
