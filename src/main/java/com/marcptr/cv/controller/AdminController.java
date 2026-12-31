@@ -1,6 +1,5 @@
 package com.marcptr.cv.controller;
 
-import com.marcptr.cv.model.ContactMessage;
 import com.marcptr.cv.repository.MessageRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -20,9 +19,12 @@ public class AdminController {
 
     @GetMapping("/messages")
     public String messages(
-            @RequestParam(defaultValue = "0") int page, Model model) {
+            @RequestParam(defaultValue = "0") int page,
+            Model model) {
         int safePage = Math.max(page, 0);
-        Page<?> messages = messageRepository.findAll(PageRequest.of(safePage, 10, Sort.by(Sort.Direction.DESC, ContactMessage::getCreatedAt)));
+        Page<?> messages = messageRepository.findAll(
+            PageRequest.of(safePage, 10, Sort.by(Sort.Direction.DESC, "createdAt"))
+        );
         model.addAttribute("messages", messages);
         model.addAttribute("currentPage", safePage);
         return "admin/messages";

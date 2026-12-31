@@ -16,8 +16,8 @@ public class ContactService {
     private final MessageRepository mRepository;
 
     public ContactResponse createMessage(ContactRequest message) {
-       ContactMessage cMessage= mRepository.save(ContactMessage.builder().name(message.getName()).email(message.getEmail())
+        mRepository.save(ContactMessage.builder().name(message.getName()).email(message.getEmail())
                 .message(message.getMessage()).build());
-        return ContactResponse.builder().id(cMessage.getId()).response("mensaje enviado con exito").build();
+        return ContactResponse.builder().id(0L).response("mensaje enviado con exito").build();
     }
 }
