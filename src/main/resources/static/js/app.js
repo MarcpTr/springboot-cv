@@ -1,115 +1,157 @@
 
+const observerOptions = {
+    threshold: 0.1,
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+
+            // Ya no necesitamos observar este elemento.
+            observer.unobserve(entry.target);
+        }
+    });
+}, observerOptions);
+
+document.querySelectorAll('.fade-in').forEach((element) => {
+    observer.observe(element);
+});
+
+
+// ======================================
+// FORMULARIO DE CONTACTO
+// ======================================
+
 const contactForm = document.getElementById('contact-form');
 
 if (contactForm) {
-    const feedback = document.getElementById('respuesta');
-    const submitButton = contactForm.querySelector('button[type="submit"]');
-    const buttonLabel = submitButton.querySelector('.button-label');
-    const contactUrl = contactForm.dataset.contactUrl || contactForm.action;
-    const csrfToken = document.querySelector('meta[name="_csrf"]')?.content;
-    const csrfHeader = document.querySelector('meta[name="_csrf_header"]')?.content;
-    const fields = ['name', 'email', 'message'];
+    const respuesta = document.getElementById('respuesta');
+    const button = contactForm.querySelector('button[type="submit"]');
 
-    const showFeedback = (message, type = 'info') => {
-        feedback.textContent = message;
-        feedback.classList.remove('text-emerald-400', 'text-rose-400', 'text-slate-300');
-        feedback.classList.add(type === 'success' ? 'text-emerald-400' : type === 'error' ? 'text-rose-400' : 'text-slate-300');
+    const contactUrl = contactForm.dataset.contactUrl;
+
+    const csrfToken = document.querySelector(
+        'meta[name="_csrf"]'
+    )?.content;
+
+    const csrfHeader = document.querySelector(
+        'meta[name="_csrf_header"]'
+    )?.content;
+
+    const fields = {
+        name: document.getElementById('contact-name'),
+        email: document.getElementById('contact-email'),
+        message: document.getElementById('contact-message'),
     };
 
-    const clearFieldErrors = () => {
-        fields.forEach((field) => {
-            const input = contactForm.elements[field];
-            const error = document.getElementById(`${field}-error`);
-            if (error) error.textContent = '';
-            if (input) input.removeAttribute('aria-invalid');
+    const clearErrors = () => {
+        document.querySelectorAll('.field-error').forEach((error) => {
+            error.textContent = '';
+        });
+
+        Object.values(fields).forEach((field) => {
+            field.removeAttribute('aria-invalid');
         });
     };
 
-    const showFieldErrors = (errors = {}) => {
-        let firstInvalidField = null;
-        Object.entries(errors).forEach(([field, message]) => {
-            const input = contactForm.elements[field];
-            const error = document.getElementById(`${field}-error`);
-            if (!input || !error) return;
-            error.textContent = Array.isArray(message) ? message[0] : String(message);
-            input.setAttribute('aria-invalid', 'true');
-            firstInvalidField ??= input;
-        });
-        firstInvalidField?.focus();
-    };
+    const showErrors = (errors) => {
+        clearErrors();
 
-    const readJson = async (response) => {
-        const contentType = response.headers.get('content-type') || '';
-        if (!contentType.includes('application/json')) return null;
-        try {
-            return await response.json();
-        } catch {
-            return null;
-        }
+        Object.entries(errors).forEach(([field, messages]) => {
+            const input = fields[field];
+            const errorElement = document.getElementById(`${field}-error`);
+
+            if (input && errorElement) {
+                errorElement.textContent = Array.isArray(messages)
+                    ? messages[0]
+                    : messages;
+
+                input.setAttribute('aria-invalid', 'true');
+            }
+        });
     };
 
     contactForm.addEventListener('submit', async (event) => {
         event.preventDefault();
-        clearFieldErrors();
-        showFeedback('Enviando…');
 
+        clearErrors();
+
+        // Validación nativa del navegador.
         if (!contactForm.reportValidity()) {
-            showFeedback('Revisa los campos indicados antes de enviar.', 'error');
             return;
         }
 
-        submitButton.disabled = true;
-        buttonLabel.textContent = 'Enviando…';
+        button.disabled = true;
+        respuesta.textContent = 'Enviando...';
 
         try {
-            const headers = { Accept: 'application/json' };
-            if (csrfToken && csrfHeader) headers[csrfHeader] = csrfToken;
+            const headers = {
+                'Accept': 'application/json',
+            };
+
+            if (csrfToken && csrfHeader) {
+                headers[csrfHeader] = csrfToken;
+            }
 
             const response = await fetch(contactUrl, {
                 method: 'POST',
                 headers,
                 body: new FormData(contactForm),
-                credentials: 'same-origin',
             });
-            const result = await readJson(response);
 
-            if (response.ok && result?.success === true) {
-                showFeedback(result.data?.response || 'Tu mensaje se ha enviado correctamente.', 'success');
+            // Evitamos errores si el servidor devuelve una respuesta vacía.
+            const result = await response.json().catch(() => ({}));
+
+            if (response.ok) {
+                respuesta.textContent =
+                    result.message ?? 'Mensaje enviado correctamente.';
+
                 contactForm.reset();
+                clearErrors();
+
                 return;
             }
 
-            const apiError = result?.error;
-            const errorMessage = apiError?.message;
-            const details = apiError?.details;
+            if (response.status === 400 || response.status === 422) {
+                if (result.errors) {
+                    showErrors(result.errors);
+                    respuesta.textContent =
+                        'Revisa los campos indicados.';
+                } else {
+                    respuesta.textContent =
+                        result.message ?? 'Los datos enviados no son válidos.';
+                }
 
-            if (response.status === 400 && apiError?.code === 'VALIDATION_ERROR') {
-                showFieldErrors(details || {});
-                showFeedback(errorMessage || 'Revisa los campos del formulario.', 'error');
-            } else if (response.status === 403) {
-                showFeedback('La sesión del formulario ha caducado o la petición no ha superado la protección CSRF. Recarga la página e inténtalo de nuevo.', 'error');
-            } else if (response.status === 429) {
-                showFeedback(errorMessage || 'Has enviado demasiados mensajes. Inténtalo de nuevo más tarde.', 'error');
-            } else if (response.status >= 500) {
-                showFeedback('No se ha podido guardar el mensaje por un error del servidor. Inténtalo más tarde.', 'error');
-            } else {
-                showFeedback(errorMessage || 'No se ha podido enviar el mensaje. Revisa los datos e inténtalo de nuevo.', 'error');
+                return;
             }
-        } catch (error) {
-            console.error('Error enviando el formulario de contacto:', error);
-            showFeedback('No se ha podido conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo.', 'error');
-        } finally {
-            submitButton.disabled = false;
-            buttonLabel.textContent = 'Enviar mensaje';
-        }
-    });
 
-    fields.forEach((field) => {
-        const input = contactForm.elements[field];
-        input?.addEventListener('input', () => {
-            const error = document.getElementById(`${field}-error`);
-            if (error) error.textContent = '';
-            input.removeAttribute('aria-invalid');
-        });
+            if (response.status === 429) {
+                respuesta.textContent =
+                    result.message ??
+                    'Has enviado demasiados mensajes. Inténtalo más tarde.';
+
+                return;
+            }
+
+            if (response.status === 403) {
+                respuesta.textContent =
+                    'La sesión o el token de seguridad han caducado. Recarga la página.';
+
+                return;
+            }
+
+            respuesta.textContent =
+                result.message ?? 'No se pudo enviar el mensaje.';
+
+        } catch (error) {
+            console.error('Error al enviar el formulario:', error);
+
+            respuesta.textContent =
+                'No se ha podido enviar el mensaje. Comprueba tu conexión.';
+
+        } finally {
+            button.disabled = false;
+        }
     });
 }

@@ -2,7 +2,7 @@ package com.marcptr.cv.service;
 
 import org.springframework.stereotype.Service;
 
-import com.marcptr.cv.controller.ContactRequest;
+import com.marcptr.cv.dto.request.ContactRequest;
 import com.marcptr.cv.dto.response.ContactResponse;
 import com.marcptr.cv.model.ContactMessage;
 import com.marcptr.cv.repository.MessageRepository;

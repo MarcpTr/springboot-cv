@@ -1,4 +1,4 @@
-package com.marcptr.cv.controller;
+package com.marcptr.cv.dto.request;
 
 import lombok.Getter;
 import lombok.Setter;

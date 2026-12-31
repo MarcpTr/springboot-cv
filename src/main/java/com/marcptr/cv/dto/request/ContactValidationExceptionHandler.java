@@ -9,6 +9,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import com.marcptr.cv.controller.ContactController;
 import com.marcptr.cv.dto.common.ApiResponse;
 import com.marcptr.cv.model.enums.ErrorCode;
 

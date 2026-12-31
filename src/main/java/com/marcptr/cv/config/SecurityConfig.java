@@ -32,7 +32,7 @@ public class SecurityConfig {
             .formLogin(form -> form
                 .loginPage("/login")
                 .defaultSuccessUrl("/admin/messages", true)
-                .failureUrl("/login?error")
+                .failureUrl("/")
                 .permitAll()
             )
             .logout(logout -> logout
