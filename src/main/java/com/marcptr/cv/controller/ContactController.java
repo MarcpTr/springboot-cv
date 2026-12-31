@@ -8,13 +8,11 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
 import com.marcptr.cv.dto.common.ApiResponse;
 import com.marcptr.cv.dto.request.ContactRequest;
 import com.marcptr.cv.model.enums.ErrorCode;
 import com.marcptr.cv.service.ContactRateLimiter;
 import com.marcptr.cv.service.ContactService;
-
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 

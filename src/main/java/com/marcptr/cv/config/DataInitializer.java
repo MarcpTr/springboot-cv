@@ -18,7 +18,6 @@ public class DataInitializer {
     @Value("${admin.password}")
     private String password;
 
-
     @Bean
     CommandLineRunner initAdmin(
             UserRepository userRepository,

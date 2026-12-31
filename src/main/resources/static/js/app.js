@@ -8,7 +8,6 @@ const observer = new IntersectionObserver((entries) => {
         if (entry.isIntersecting) {
             entry.target.classList.add('visible');
 
-            // Ya no necesitamos observar este elemento.
             observer.unobserve(entry.target);
         }
     });
@@ -17,11 +16,6 @@ const observer = new IntersectionObserver((entries) => {
 document.querySelectorAll('.fade-in').forEach((element) => {
     observer.observe(element);
 });
-
-
-// ======================================
-// FORMULARIO DE CONTACTO
-// ======================================
 
 const contactForm = document.getElementById('contact-form');
 
@@ -77,7 +71,6 @@ if (contactForm) {
 
         clearErrors();
 
-        // Validación nativa del navegador.
         if (!contactForm.reportValidity()) {
             return;
         }
@@ -100,7 +93,6 @@ if (contactForm) {
                 body: new FormData(contactForm),
             });
 
-            // Evitamos errores si el servidor devuelve una respuesta vacía.
             const result = await response.json().catch(() => ({}));
 
             if (response.ok) {

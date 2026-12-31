@@ -6,7 +6,6 @@ import java.util.Map;
 
 import org.springframework.stereotype.Component;
 
-/** Simple in-memory rate limiter for the public contact endpoint. */
 @Component
 public class ContactRateLimiter {
 

@@ -20,7 +20,6 @@
 
 
     <link rel="stylesheet" th:href="@{/css/app.css}">
-    <link rel="stylesheet" th:href="@{/css/app2.css}">
     <meta name="_csrf" th:content="${_csrf.token}" />
     <meta name="_csrf_header" th:content="${_csrf.headerName}" />
 </head>
@@ -254,23 +253,6 @@
                             class="text-gray-400 hover:underline">Código</a>
                     </div>
                 </div>
-
-                <!-- <div
-          class="bg-gray-900 p-4 rounded-xl border border-gray-800 hover:border-pink-500/40 hover:-translate-y-1 transition">
-          <h3 class="text-lg font-semibold text-white">Quiz time</h3>
-
-          <p class="text-sm text-gray-400 mt-2">
-            La aplicación te permite realizar trivia y ver tus resultados.
-          </p>
-
-          <p class="text-xs text-gray-500 mt-2">
-            Laravel · Mysql · MVC
-          </p>
-          <div class="flex gap-2 mt-3 text-sm">
-            <a href="https://quiztime.marcpericot.es/" class="text-pink-400 hover:underline">Demo</a>
-            <a href="https://github.com/MarcpTr/Laravel_quiz" class="text-gray-400 hover:underline">Código</a>
-          </div>
-        </div>-->
         </section>
         <section id="stack" class="py-20 ">
             <div class="max-w-6xl mx-auto px-6">
@@ -327,7 +309,7 @@
                     </div>
                     <div class="space-y-2 md:col-span-2">
                         <label for="contact-message" class="text-sm font-semibold text-slate-300 ml-1">Mensaje</label>
-                        <textarea id="contact-message" th:field="*{message}" rows="4" minlength="10" maxlength="2000" placeholder="¿En qué puedo ayudarte?" required aria-describedby="message-error"
+                        <textarea id="contact-message" th:field="*{message}" rows="4" minlength="10" maxlength="2000" placeholder="Escribe tu mensaje aquí…" required aria-describedby="message-error"
                             class="w-full bg-slate-900/50 border border-slate-700 p-4 rounded-xl focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-500 transition-all"></textarea>
                         <p id="message-error" class="field-error text-sm text-rose-400" aria-live="polite"></p>
                     </div>
@@ -346,13 +328,7 @@
             </div>
         </section>
     </main>
-
-    <!--  <footer class="text-center py-12 border-t border-slate-900">
-    <p class="text-slate-500 text-sm">© 2026 Marc Pericot</p>
-  </footer> -->
-
     <script type="module" th:src="@{/js/app.js}"></script>
-
 </body>
 
 </html>

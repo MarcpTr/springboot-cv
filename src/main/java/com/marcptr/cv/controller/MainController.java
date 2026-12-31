@@ -3,7 +3,6 @@ package com.marcptr.cv.controller;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-
 import com.marcptr.cv.dto.request.ContactRequest;
 
 @Controller

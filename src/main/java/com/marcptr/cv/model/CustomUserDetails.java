@@ -14,7 +14,6 @@ public class CustomUserDetails implements UserDetails {
         this.id = user.getId();
         this.username = user.getUsername();
         this.password = user.getPassword();
-        // User.getAuthorities() already returns the complete ROLE_ADMIN / ROLE_USER authority.
         this.authorities = user.getAuthorities();
     }
 
